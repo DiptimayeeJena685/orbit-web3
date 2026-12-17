@@ -1,0 +1,184 @@
+.orbit-scene {
+  --scene-accent: #bba2ff;
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  height: 100%;
+  min-height: 220px;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 52% 51%, #44334f4d, transparent 67%);
+}
+
+.orbit-scene__glow {
+  position: absolute;
+  width: 62%;
+  height: 75%;
+  top: 13%;
+  left: 20%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, color-mix(in srgb, var(--scene-accent) 15%, transparent), transparent 66%);
+  filter: blur(18px);
+  pointer-events: none;
+}
+
+.orbit-scene__viewport {
+  position: absolute;
+  inset: 0;
+  outline-offset: -5px;
+  touch-action: pan-y;
+  cursor: grab;
+  z-index: 1;
+  border-radius: inherit;
+}
+
+.orbit-scene.is-dragging .orbit-scene__viewport { cursor: grabbing; }
+.orbit-scene__viewport:focus-visible { outline: 2px solid var(--scene-accent); }
+
+.orbit-scene__canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 0.55s ease;
+  pointer-events: none;
+}
+
+.orbit-scene.is-ready .orbit-scene__canvas { opacity: 1; }
+.orbit-scene__css-art {
+  position: absolute;
+  inset: 0;
+  perspective: 800px;
+  pointer-events: none;
+  transform-style: preserve-3d;
+}
+.orbit-scene.is-ready .orbit-scene__css-art { visibility: hidden; }
+.orbit-scene__css-art::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(1px 1px at 14% 29%, #e3d8ff99 70%, transparent), radial-gradient(1px 1px at 81% 21%, #e3d8ff99 70%, transparent), radial-gradient(1.5px 1.5px at 85% 70%, #e3d8ff66 70%, transparent), radial-gradient(1px 1px at 23% 74%, #e3d8ff99 70%, transparent), radial-gradient(1px 1px at 39% 11%, #e3d8ff66 70%, transparent), radial-gradient(1px 1px at 64% 85%, #e3d8ff66 70%, transparent);
+}
+.orbit-scene__css-stage {
+  position: absolute;
+  width: min(47%, 176px);
+  aspect-ratio: 1;
+  top: 49%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  transform-style: preserve-3d;
+}
+.orbit-scene__css-world {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transform: translateY(var(--css-bob, 0px)) rotateX(var(--css-pitch, -7deg)) rotateY(var(--css-yaw, -20deg)) rotateZ(-12deg);
+  will-change: transform;
+}
+.orbit-scene__css-coin { position: absolute; inset: 0; transform-style: preserve-3d; }
+.orbit-scene__css-edge {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: linear-gradient(120deg, #f3eaff, color-mix(in srgb, var(--scene-accent) 70%, #fff) 21%, #634e79 45%, var(--scene-accent) 60%, #362342 87%, #bea1d2);
+  border: 0.5px solid #c7acd780;
+  transform: translateZ(calc(var(--edge-depth) * 1px));
+}
+.orbit-scene__css-face {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  padding: 9px;
+  background: repeating-conic-gradient(from 6deg, #eadef4 0deg 1deg, var(--scene-accent) 1deg 4deg, #756383 4deg 5deg);
+  border: 2px solid color-mix(in srgb, var(--scene-accent) 65%, #fff);
+  box-shadow: inset 0 0 0 2px #3b2b45, 0 0 0 0.7px #f4dcff66;
+  backface-visibility: hidden;
+  transform-style: preserve-3d;
+}
+.orbit-scene__css-face.coin-front { transform: translateZ(8.5px); }
+.orbit-scene__css-face.coin-back { transform: rotateY(180deg) translateZ(8.5px); }
+.orbit-scene__css-field {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 23% 12%, color-mix(in srgb, var(--scene-accent) 52%, #716074), color-mix(in srgb, var(--scene-accent) 22%, #2b1b3b) 56%, #211529 100%);
+  border: 1px solid #edceff50;
+  box-shadow: inset 0 2px 8px #f5e5ff15, inset -6px -8px 15px #170c2588, 0 0 0 1px #392347;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transform-style: preserve-3d;
+}
+.orbit-scene__css-field::after { content: ''; position: absolute; inset: 5px; border: 0.7px solid #d9b5f044; border-radius: 50%; }
+.orbit-scene__css-ethereum { width: 48%; height: 67%; transform: translateZ(3px); filter: drop-shadow(2px 4px 2px #21102b66); margin-bottom: 3%; }
+.orbit-scene__css-engraving { position: absolute; bottom: 7%; font-size: 6px; font-weight: 600; color: #cdb5dd99; letter-spacing: 0.5px; transform: translateZ(1px); }
+.orbit-scene__css-symbol { font-family: 'Manrope', system-ui, sans-serif; font-weight: 700; color: #f6eaff; letter-spacing: -1px; line-height: 1; text-shadow: 0 1px #fff6, 1px 3px 2px #251233; transform: translateZ(2px); }
+.orbit-scene__css-orbit-mark { position: relative; width: 29px; height: 29px; border: 2px solid color-mix(in srgb, var(--scene-accent) 65%, #fff); border-radius: 50%; margin: 0 0 13px; transform: translateZ(2px); }
+.orbit-scene__css-orbit-mark::after { content: ''; position: absolute; inset: 5px -10px; border: 2px solid color-mix(in srgb, var(--scene-accent) 65%, #fff); border-radius: 50%; transform: rotate(-32deg); }
+.orbit-scene__css-orbit { position: absolute; border-radius: 50%; transform-style: preserve-3d; }
+.orbit-scene__css-orbit--one { width: 170%; height: 170%; left: -35%; top: -35%; border: 2px solid color-mix(in srgb, var(--scene-accent) 65%, #e9dcfa); box-shadow: 0 0 3px #d8b4f844, inset 0 0 2px #faf2ff55; transform: rotateX(65deg) rotateY(-15deg) rotateZ(-24deg); }
+.orbit-scene__css-orbit--two { width: 196%; height: 196%; left: -48%; top: -48%; border: 1px solid color-mix(in srgb, var(--scene-accent) 40%, transparent); transform: rotateX(45deg) rotateY(29deg) rotateZ(45deg); }
+.orbit-scene__css-satellite { position: absolute; display: block; width: 18px; height: 18px; border-radius: 50%; background: radial-gradient(circle at 30% 24%, #fff8ff, color-mix(in srgb, var(--scene-accent) 65%, #fff) 26%, #7f6796 57%, #33213f 82%); box-shadow: 0 0 8px #c99fe522; }
+.orbit-scene__css-satellite.satellite-one { left: var(--orbit-x, 96%); top: var(--orbit-y, 69%); transform: translate(-50%, -50%) rotateZ(24deg) rotateY(15deg) rotateX(-65deg); }
+.orbit-scene__css-satellite.satellite-two { width: 10px; height: 10px; left: calc(100% - var(--orbit-x, 96%)); top: calc(100% - var(--orbit-y, 69%)); transform: translate(-50%, -50%) rotateZ(24deg) rotateY(15deg) rotateX(-65deg); }
+.orbit-scene__css-satellite.satellite-three { width: 8px; height: 8px; left: 10%; top: 20%; transform: rotateZ(-45deg) rotateY(-29deg) rotateX(-45deg); }
+
+.orbit-scene__label {
+  position: absolute;
+  top: 19px;
+  left: 22px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #d4c5e3;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1.2px;
+  pointer-events: none;
+  z-index: 2;
+}
+.orbit-scene__label > span:last-child { color: #aa96be; font-size: 12px; font-weight: 500; }
+.orbit-scene__dot { width: 5px; height: 5px; background: var(--scene-accent); border-radius: 50%; box-shadow: 0 0 9px color-mix(in srgb, var(--scene-accent) 50%, transparent); }
+.orbit-scene__label-divider { width: 1px; height: 10px; background: #6b557866; }
+
+.orbit-scene__footer {
+  position: absolute;
+  bottom: 13px;
+  right: 18px;
+  left: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  z-index: 2;
+  pointer-events: none;
+}
+.orbit-scene__hint { display: inline-flex; align-items: center; gap: 7px; color: #ad99bf; font-size: 12px; letter-spacing: 0.1px; }
+.orbit-scene__hint svg { opacity: 0.7; }
+.orbit-scene__controls { display: flex; gap: 5px; pointer-events: auto; }
+.orbit-scene__controls button {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #6c4d7c55;
+  border-radius: 8px;
+  background: #231b2b99;
+  backdrop-filter: blur(10px);
+  color: #bda8d0;
+  padding: 0;
+}
+.orbit-scene__controls button:hover:not(:disabled) { background: #493456; border-color: #8d69a2; color: #f0e2ff; }
+.orbit-scene__controls button:disabled { opacity: 0.3; }
+
+@media (max-width: 768px) {
+  .orbit-scene__label { top: 16px; left: 18px; }
+  .orbit-scene__footer { bottom: 10px; left: 18px; right: 15px; }
+  .orbit-scene__controls button { width: 44px; height: 44px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orbit-scene__canvas { transition: none; }
+}

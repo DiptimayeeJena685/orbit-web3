@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" fill="none">
+  <defs>
+    <radialGradient id="ambient" cx="0" cy="0" r="1" gradientTransform="translate(427 211) rotate(90) scale(174 212)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#BCA5FF" stop-opacity=".16"/>
+      <stop offset=".55" stop-color="#9172D9" stop-opacity=".06"/>
+      <stop offset="1" stop-color="#9172D9" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="planet" cx="0" cy="0" r="1" gradientTransform="translate(375 151) rotate(54) scale(175 166)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#D8CFEA"/>
+      <stop offset=".18" stop-color="#A69AB8"/>
+      <stop offset=".44" stop-color="#655A79"/>
+      <stop offset=".7" stop-color="#352B43"/>
+      <stop offset=".9" stop-color="#1B1725"/>
+      <stop offset="1" stop-color="#0D0C12"/>
+    </radialGradient>
+    <radialGradient id="sheen" cx="0" cy="0" r="1" gradientTransform="translate(372 137) rotate(55) scale(157 130)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F3ECFF" stop-opacity=".46"/>
+      <stop offset=".48" stop-color="#E1D3FF" stop-opacity=".08"/>
+      <stop offset="1" stop-color="#E1D3FF" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="rim" x1="349" y1="134" x2="487" y2="291" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#EEE5FF" stop-opacity=".86"/>
+      <stop offset=".36" stop-color="#C7ABFF" stop-opacity=".18"/>
+      <stop offset=".66" stop-color="#8D71C3" stop-opacity=".08"/>
+      <stop offset="1" stop-color="#B28BFF" stop-opacity=".48"/>
+    </linearGradient>
+    <linearGradient id="orbit" x1="224" y1="186" x2="610" y2="249" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#A589D8" stop-opacity=".08"/>
+      <stop offset=".18" stop-color="#A58BE1" stop-opacity=".55"/>
+      <stop offset=".43" stop-color="#E8DCFF"/>
+      <stop offset=".7" stop-color="#B799F5" stop-opacity=".8"/>
+      <stop offset="1" stop-color="#9072C9" stop-opacity=".12"/>
+    </linearGradient>
+    <radialGradient id="moon" cx="0" cy="0" r="1" gradientTransform="translate(569 126) rotate(59) scale(24)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F1E8FF"/>
+      <stop offset=".35" stop-color="#B6A1DD"/>
+      <stop offset=".75" stop-color="#605078"/>
+      <stop offset="1" stop-color="#251D31"/>
+    </radialGradient>
+    <filter id="soft" x="-100%" y="-100%" width="300%" height="300%">
+      <feGaussianBlur stdDeviation="5"/>
+    </filter>
+    <clipPath id="surface"><circle cx="418" cy="210" r="98"/></clipPath>
+  </defs>
+
+  <ellipse cx="424" cy="213" rx="212" ry="174" fill="url(#ambient)"/>
+
+  <g transform="rotate(-28 418 210)">
+    <ellipse cx="418" cy="210" rx="191" ry="62" stroke="#B49ADB" stroke-opacity=".18" stroke-width="1"/>
+    <ellipse cx="418" cy="210" rx="199" ry="68" stroke="#C6ACF7" stroke-opacity=".08" stroke-width=".75"/>
+    <ellipse cx="418" cy="210" rx="179" ry="48" stroke="#D6BBFF" stroke-opacity=".1" stroke-width=".75"/>
+  </g>
+
+  <circle cx="418" cy="210" r="101" stroke="#C9ABFF" stroke-opacity=".08" stroke-width="4" filter="url(#soft)"/>
+  <circle cx="418" cy="210" r="98" fill="url(#planet)"/>
+  <circle cx="418" cy="210" r="98" fill="url(#sheen)"/>
+  <g clip-path="url(#surface)">
+    <path d="M321 182C360 210 428 218 509 187M322 186C365 218 434 222 513 193" stroke="#ECE1FF" stroke-opacity=".045" stroke-width="1"/>
+    <path d="M318 198C376 238 445 242 519 209M319 206C375 246 450 250 518 221" stroke="#DDC9F8" stroke-opacity=".035" stroke-width="1"/>
+    <path d="M331 241C383 275 457 275 503 252" stroke="#DFCEFB" stroke-opacity=".04" stroke-width="1"/>
+    <path d="M337 161C353 131 382 116 415 114" stroke="#FFF7FF" stroke-opacity=".33" stroke-width="3" filter="url(#soft)"/>
+  </g>
+  <circle cx="418" cy="210" r="97.5" stroke="url(#rim)"/>
+
+  <g transform="rotate(-28 418 210)">
+    <path d="M227 210C227 244.242 312.514 272 418 272C523.486 272 609 244.242 609 210" stroke="url(#orbit)" stroke-width="1.8"/>
+    <path d="M219 210C219 247.555 308.095 278 418 278C527.905 278 617 247.555 617 210" stroke="#B89AEF" stroke-opacity=".19" stroke-width=".7"/>
+    <path d="M239 210C239 236.51 319.141 258 418 258C516.859 258 597 236.51 597 210" stroke="#D0B5FF" stroke-opacity=".17" stroke-width=".7"/>
+  </g>
+
+  <circle cx="575" cy="133" r="14" fill="url(#moon)"/>
+  <circle cx="575" cy="133" r="13.5" stroke="#D9C6FF" stroke-opacity=".35"/>
+  <circle cx="271" cy="293" r="3" fill="#DBC8FF"/>
+  <circle cx="271" cy="293" r="7" fill="#CDB0FF" fill-opacity=".18" filter="url(#soft)"/>
+
+  <circle cx="294" cy="91" r="1.4" fill="#D5C3F2" fill-opacity=".52"/>
+  <circle cx="527" cy="57" r="1" fill="#D5C3F2" fill-opacity=".31"/>
+  <circle cx="595" cy="270" r="1.3" fill="#D5C3F2" fill-opacity=".4"/>
+  <circle cx="455" cy="348" r="1" fill="#D5C3F2" fill-opacity=".35"/>
+  <path d="M347 337V345M343 341H351" stroke="#CDB5ED" stroke-opacity=".34" stroke-linecap="round"/>
+</svg>

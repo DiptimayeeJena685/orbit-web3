@@ -1,0 +1,33 @@
+{
+  "name": "orbit-web3-studio",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "build": "next build",
+    "typecheck": "tsc --noEmit",
+    "test": "node --import tsx --test tests/*.test.ts src/lib/*.test.ts",
+    "preview": "serve out -l 3000"
+  },
+  "dependencies": {
+    "next": "16.5.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "viem": "2.58.13",
+    "lucide-react": "^0.468.0",
+    "qrcode": "^1.5.4",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@types/qrcode": "^1.5.5",
+    "@types/three": "^0.187.0",
+    "typescript": "^5.9.0",
+    "tsx": "^4.20.0",
+    "serve": "^14.2.4",
+    "solc": "^0.8.30",
+    "@openzeppelin/contracts": "^5.4.0"
+  }
+}
